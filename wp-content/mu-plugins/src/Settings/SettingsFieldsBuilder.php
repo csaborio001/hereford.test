@@ -7,11 +7,41 @@
 
 namespace HerefordNetAu\Settings;
 
-use ScorpioTek\WPUtil\ACF\OptionsBuilder;
+use HerefordNetAu\BloodPressure\Settings;
+use ScorpioTek\WPUtil\Options\OptionsBuilder;
 
 class SettingsFieldsBuilder extends OptionsBuilder {
+	protected $redirect = false;
+
+	public static function register(): void {
+		if ( ! function_exists( 'acf_add_options_page' ) ) {
+			return;
+		}
+
+		$settings = new self( 'Website Settings' );
+		$settings->init_options();
+		Settings::register();
+	}
+
 	public function add_options_fields() {
-		$this->add_tab( 'News Settings', array() );
+		$this->get_fields_builder()->addTab( 'Blood Pressure Tracker' )
+			->addPassword(
+				'bpm_openai_key',
+				array(
+					'label'        => 'OpenAI API key',
+					'instructions' => '' !== Settings::api_key()
+						? 'API key configured. Leave blank to keep it.'
+						: 'Enter an OpenAI API key to enable photo analysis.',
+					'maxlength'    => 512,
+				)
+			)->setCustomKey( Settings::KEY_FIELD );
+
+		if ( '' !== Settings::api_key() ) {
+			$this->get_fields_builder()->addTrueFalse( 'bpm_remove_key', array( 'label' => 'Remove the saved key' ) )
+				->setCustomKey( Settings::REMOVE_FIELD );
+		}
+
+		$this->get_fields_builder()->addTab( 'News Settings' );
 		$this->add_news_options_fields();
 	}
 

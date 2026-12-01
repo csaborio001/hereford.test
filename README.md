@@ -43,3 +43,7 @@ docker compose -f deployment/compose.yaml exec wordpress wp plugin list --allow-
 
 Type `exit` to leave the container shell.
 -UT
+
+
+# 0.1.1
+-Added BPM app
