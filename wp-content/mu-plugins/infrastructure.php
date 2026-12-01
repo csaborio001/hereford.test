@@ -29,6 +29,9 @@ if ( class_exists( ModuleLoader::class ) ) {
 			'LoginScreen',
 			'MaintenanceMode',
 			'ScorpioTekFancyUI',
+			'RoleMenuManager',
+			'Documentation',
+			'MagicLogin',
 		)
 	);
 }

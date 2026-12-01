@@ -1,2 +1,4 @@
 *
 !Dockerfile
+!files-to-copy/
+!files-to-copy/**

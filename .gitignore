@@ -3,6 +3,7 @@ vendor/
 .scorpiotek/
 certs/
 deployment/.env
+deployment/files-to-copy/
 wp-config.php
 wp-content/plugins/
 wp-content/uploads/

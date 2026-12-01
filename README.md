@@ -7,3 +7,39 @@ Local site: https://hereford-net-au.test
 
 See the deployment app README for configuration and recovery. Credentials are in the ignored .scorpiotek/credentials.json file.
 -First version
+
+## Access the WordPress container
+
+Run these commands from the project root while the services are running.
+Start them with `st-deploy start .` if needed.
+
+Open an interactive Zsh shell (with Oh My Zsh, autosuggestions, and syntax highlighting):
+
+```bash
+docker compose -f deployment/compose.yaml exec wordpress zsh -i
+```
+
+This opens a root shell inside the WordPress container, at `/var/www/html`.
+For example, inspect the live uploads and plugins:
+
+```zsh
+cd /var/www/html/wp-content
+ls uploads plugins
+```
+
+If you are already inside the container in Bash, switch to Zsh with `exec zsh -i`.
+
+If the running container has not been rebuilt with Zsh yet, use Bash:
+
+```bash
+docker compose -f deployment/compose.yaml exec wordpress bash
+```
+
+Run WP-CLI commands directly without opening a shell:
+
+```bash
+docker compose -f deployment/compose.yaml exec wordpress wp plugin list --allow-root
+```
+
+Type `exit` to leave the container shell.
+-UT
